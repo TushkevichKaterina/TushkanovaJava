@@ -1,0 +1,44 @@
+package org.example;
+
+import java.util.Arrays;
+
+//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
+// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Сравнение чисел:");
+        comparisonOfNumbers(2, 1);
+        comparisonOfNumbers(1, 2);
+        comparisonOfNumbers(2, 2);
+
+        System.out.println("Сравнение строк:");
+        equalsString("строкА", "строка");
+        equalsString("строка", "строка");
+        equalsString("строка", "Строка");
+
+        System.out.println("Четные числа массива:");
+        findEvenNumbersOfTheArray(new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10});
+    }
+
+    private static void comparisonOfNumbers(int a, int b) {
+        String result =  a > b ? "a > b" : a < b ? "a < b" : "a == b";
+        System.out.printf("a = %s, b = %s\n%s\n%n", a, b, result);
+    }
+
+    private static void equalsString(String a, String b) {
+        String result = a.equals(b) ?  "Строки идентичны" : "Строки неидентичны";
+        System.out.printf("a = %s, b = %s\n%s\n%n", a, b, result);
+    }
+
+    private static void findEvenNumbersOfTheArray(int[] array) {
+        StringBuilder result = new StringBuilder();
+
+        for (int number : array) {
+            if (number % 2 == 0) {
+                result.append(number).append(" ");
+            }
+        }
+        System.out.println("Массив " + Arrays.toString(array));
+        System.out.println("Четные из него: " + result.toString().trim());
+    }
+}
